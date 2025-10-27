@@ -1,0 +1,44 @@
+<div class="container mt-5">
+  <h1 class="text-center mb-4">TV Series</h1>
+
+  <table class="table table-striped">
+    <thead class="thead-dark">
+      <tr>
+        <th scope="col">Id</th>
+        <th scope="col">Name</th>
+        <th scope="col">Channel</th>
+        <th scope="col">Seasons</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of series">
+        <th scope="row">{{ s.id }}</th>
+        <td>
+          <a href="#" (click)="showDetails(s); $event.preventDefault()" style="color:#1976d2;">
+            {{ s.name }}
+          </a>
+        </td>
+        <td>{{ s.channel }}</td>
+        <td>{{ s.seasons }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="font-weight-bold">Average Seasons: {{ averageSeasons }}</p>
+
+  <div *ngIf="selectedSerie" class="card mt-5" style="max-width:720px;">
+    <div class="row no-gutters">
+      <div class="col-md-4">
+        <img [src]="selectedSerie.imagen || 'https://via.placeholder.com/300x180?text=No+Image'" class="card-img" alt="{{ selectedSerie.name }}">
+      </div>
+      <div class="col-md-8">
+        <div class="card-body">
+          <h5 class="card-title">{{ selectedSerie.name }}</h5>
+          <p class="card-text">{{ selectedSerie.descripcion }}</p>
+          <p class="card-text"><small class="text-muted">Channel: {{ selectedSerie.channel }} • Seasons: {{ selectedSerie.seasons }}</small></p>
+          <a [href]="selectedSerie.url" target="_blank" rel="noopener" class="btn btn-link p-0">Visit show page</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
